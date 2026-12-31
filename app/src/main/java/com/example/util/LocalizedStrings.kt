@@ -1,0 +1,57 @@
+package com.example.util
+
+import androidx.compose.runtime.Immutable
+
+@Immutable
+data class AppStrings(
+    val isMarathi: Boolean = false,
+    val brandName: String = "NEXTGEN SMART QR",
+    val tagline: String = if (isMarathi) "स्मार्ट QR ऑर्डरिंग, पेमेंट आणि मल्टी-बिझनेस SaaS" else "Smart QR Ordering, Payments & Multi-Business SaaS",
+    val signInGoogle: String = if (isMarathi) "Google ने साइन इन करा" else "Sign in with Google",
+    val signOut: String = if (isMarathi) "साइन आउट" else "Sign Out",
+    val navDashboard: String = if (isMarathi) "डॅशबोर्ड" else "Home",
+    val navOrders: String = if (isMarathi) "ऑर्डर्स" else "Orders",
+    val navCatalog: String = if (isMarathi) "मेनू / उत्पादने" else "Catalog",
+    val navQr: String = if (isMarathi) "QR आणि टेबल्स" else "QR Codes",
+    val navMore: String = if (isMarathi) "अधिक" else "More",
+    val todaySales: String = if (isMarathi) "आजची विक्री" else "Today's Sales",
+    val todayOrders: String = if (isMarathi) "आजच्या ऑर्डर्स" else "Today's Orders",
+    val newOrders: String = if (isMarathi) "नवीन" else "New",
+    val pending: String = if (isMarathi) "प्रलंबित" else "Pending",
+    val preparing: String = if (isMarathi) "तयार होत आहे" else "Preparing",
+    val ready: String = if (isMarathi) "तयार" else "Ready",
+    val completed: String = if (isMarathi) "पूर्ण" else "Completed",
+    val cancelled: String = if (isMarathi) "रद्द" else "Cancelled",
+    val paymentSummary: String = if (isMarathi) "पेमेंट सारांश" else "Payment Summary",
+    val quickActions: String = if (isMarathi) "त्वरित क्रिया" else "Quick Actions",
+    val addProduct: String = if (isMarathi) "उत्पादन जोडा" else "Add Item",
+    val generateQr: String = if (isMarathi) "QR तयार करा" else "New QR",
+    val kitchenMode: String = if (isMarathi) "किचन मोड" else "Kitchen Mode",
+    val customerPreview: String = if (isMarathi) "ग्राहक QR मेनू" else "Preview Menu",
+    val superAdminPanel: String = if (isMarathi) "सुपर अ‍ॅडमिन पॅनेल" else "Super Admin",
+    val registerBusiness: String = if (isMarathi) "व्यवसाय नोंदणी करा" else "Register Business",
+    val searchProducts: String = if (isMarathi) "उत्पादने शोधा..." else "Search items or SKU...",
+    val reports: String = if (isMarathi) "व्यवसाय अहवाल" else "Business Reports",
+    val payments: String = if (isMarathi) "पेमेंट सेटिंग्ज" else "Payments & UPI",
+    val staff: String = if (isMarathi) "कर्मचारी व्यवस्थापन" else "Staff Management",
+    val subscription: String = if (isMarathi) "सबस्क्रिप्शन प्लॅन्स" else "Subscriptions",
+    val settings: String = if (isMarathi) "सेटिंग्ज" else "Settings",
+    val language: String = if (isMarathi) "भाषा" else "Language",
+    val theme: String = if (isMarathi) "थीम" else "Appearance",
+    val support: String = if (isMarathi) "मदत व तक्रार" else "Support",
+    val noOrdersYet: String = if (isMarathi) "अद्याप कोणत्याही ऑर्डर्स नाहीत" else "No orders yet",
+    val noOrdersHint: String = if (isMarathi) "ग्राहकांनी QR कोड स्कॅन करून ऑर्डर करताच ती येथे त्वरित दिसेल." else "Live customer QR orders will appear here in real time.",
+    val accept: String = if (isMarathi) "स्वीकारा" else "Accept",
+    val startPreparing: String = if (isMarathi) "तयार सुरू करा" else "Prepare",
+    val markReady: String = if (isMarathi) "तयार चिन्हांकित करा" else "Mark Ready",
+    val complete: String = if (isMarathi) "पूर्ण करा" else "Complete",
+    val cancel: String = if (isMarathi) "रद्द करा" else "Cancel",
+    val save: String = if (isMarathi) "जतन करा" else "Save",
+    val exportPng: String = if (isMarathi) "PNG डाउनलोड" else "Share PNG",
+    val exportPdf: String = if (isMarathi) "PDF / प्रिंट" else "PDF / Print",
+    val regenerate: String = if (isMarathi) "नवीन टोकन" else "Regenerate",
+    val checkout: String = if (isMarathi) "ऑर्डर निश्चित करा" else "Confirm Order",
+    val placeOrder: String = if (isMarathi) "ऑर्डर द्या" else "Place Order"
+)
+
+fun stringsFor(langCode: String): AppStrings = AppStrings(isMarathi = langCode == "mr")

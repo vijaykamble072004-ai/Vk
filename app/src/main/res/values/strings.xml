@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">NextGen Smart QR</string>
+    <string name="tagline">Smart QR Ordering, Payments &amp; Multi-Business SaaS</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="cd_brand_logo">NextGen Smart QR brand emblem</string>
+    <string name="cd_hero_banner">Smartphone scanning a smart QR table stand</string>
+    <string name="cd_empty_orders">Empty orders illustration</string>
+    <string name="cd_qr_code">Generated QR code</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+</resources>

@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">NextGen Smart QR</string>
+    <string name="tagline">स्मार्ट QR ऑर्डरिंग, पेमेंट आणि मल्टी-बिझनेस SaaS</string>
+    <string name="sign_in_google">Google ने साइन इन करा</string>
+    <string name="sign_out">साइन आउट करा</string>
+    <string name="cd_brand_logo">NextGen Smart QR ब्रँड चिन्ह</string>
+    <string name="cd_hero_banner">स्मार्टफोनने QR कोड स्कॅन करणे</string>
+    <string name="cd_empty_orders">रिकाम्या ऑर्डर्सचे चित्र</string>
+    <string name="cd_qr_code">तयार केलेला QR कोड</string>
+    <string name="error_generic">काहीतरी चूक झाली. कृपया पुन्हा प्रयत्न करा.</string>
+</resources>

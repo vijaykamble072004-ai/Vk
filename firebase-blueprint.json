@@ -1,0 +1,375 @@
+{
+  "entities": {
+    "PlatformAdmin": {
+      "title": "PlatformAdmin",
+      "description": "Authorized Super Admin accounts for NextGen Smart QR.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID of the admin." },
+        "email": { "type": "string", "format": "email", "description": "Verified admin email address." },
+        "displayName": { "type": "string", "description": "Admin display name." },
+        "role": { "type": "string", "enum": ["SUPER_ADMIN", "OPS_ADMIN"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." }
+      },
+      "required": ["uid", "email", "displayName", "role", "active", "createdAt"]
+    },
+    "BusinessCategory": {
+      "title": "BusinessCategory",
+      "description": "Global business categories configurable by Super Admin.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "nameMr": { "type": "string" },
+        "code": { "type": "string" },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "code", "active", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "SubscriptionPlan": {
+      "title": "SubscriptionPlan",
+      "description": "SaaS subscription plans (Basic, Standard, Premium) configurable by Super Admin.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "tier": { "type": "string", "enum": ["BASIC", "STANDARD", "PREMIUM"] },
+        "monthlyPrice": { "type": "number" },
+        "yearlyPrice": { "type": "number" },
+        "validityDays": { "type": "integer" },
+        "trialDays": { "type": "integer" },
+        "maxProducts": { "type": "integer" },
+        "maxStaff": { "type": "integer" },
+        "maxTables": { "type": "integer" },
+        "features": { "type": "array" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "tier", "monthlyPrice", "yearlyPrice", "validityDays", "trialDays", "maxProducts", "maxStaff", "maxTables", "features", "active", "createdAt", "updatedAt"]
+    },
+    "PlatformSetting": {
+      "title": "PlatformSetting",
+      "description": "Global platform branding, support contact, and renewal settings.",
+      "type": "object",
+      "properties": {
+        "platformName": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "supportEmail": { "type": "string" },
+        "supportPhone": { "type": "string" },
+        "renewalReminderDays": { "type": "integer" },
+        "pushNotificationsEnabled": { "type": "boolean" },
+        "defaultTrialDays": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["platformName", "supportEmail", "supportPhone", "renewalReminderDays", "pushNotificationsEnabled", "defaultTrialDays", "updatedAt"]
+    },
+    "Business": {
+      "title": "Business",
+      "description": "Tenant business registration and private operational record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "businessCode": { "type": "string" },
+        "name": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "mobile": { "type": "string" },
+        "email": { "type": "string" },
+        "category": { "type": "string" },
+        "address": { "type": "string" },
+        "city": { "type": "string" },
+        "pinCode": { "type": "string" },
+        "description": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "verificationDocRef": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "UNDER_REVIEW", "APPROVED", "REJECTED", "SUSPENDED"] },
+        "statusReason": { "type": "string" },
+        "active": { "type": "boolean" },
+        "planTier": { "type": "string", "enum": ["TRIAL", "BASIC", "STANDARD", "PREMIUM"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "memberUids", "businessCode", "name", "ownerName", "mobile", "email", "category", "address", "city", "pinCode", "description", "status", "active", "planTier", "createdAt", "updatedAt"]
+    },
+    "BusinessPublic": {
+      "title": "BusinessPublic",
+      "description": "PII-free public storefront metadata for QR menu browsing.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "businessCode": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "city": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "upiId": { "type": "string" },
+        "taxPercent": { "type": "number" },
+        "currency": { "type": "string" },
+        "acceptingOrders": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "businessCode", "name", "category", "description", "city", "taxPercent", "currency", "acceptingOrders", "active", "updatedAt"]
+    },
+    "BusinessUser": {
+      "title": "BusinessUser",
+      "description": "Staff and owner membership mappings for tenant RBAC.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["OWNER", "MANAGER", "CASHIER", "KITCHEN"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "userId", "email", "displayName", "role", "active", "createdAt", "updatedAt"]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "Tenant subscription lifecycle record.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "planId": { "type": "string" },
+        "planName": { "type": "string" },
+        "tier": { "type": "string", "enum": ["TRIAL", "BASIC", "STANDARD", "PREMIUM"] },
+        "billingCycle": { "type": "string", "enum": ["TRIAL", "MONTHLY", "YEARLY"] },
+        "status": { "type": "string", "enum": ["ACTIVE", "PENDING_PAYMENT", "EXPIRED", "CANCELLED"] },
+        "price": { "type": "number" },
+        "paymentRef": { "type": "string" },
+        "startsAt": { "type": "string", "format": "date-time" },
+        "endsAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "planId", "planName", "tier", "billingCycle", "status", "price", "createdAt", "updatedAt"]
+    },
+    "ProductCategory": {
+      "title": "ProductCategory",
+      "description": "Business-scoped product or menu category.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "name": { "type": "string" },
+        "sortOrder": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "name", "sortOrder", "active", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Universal product or menu item for restaurants, cafes, bakeries, grocery, or retail.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "categoryId": { "type": "string" },
+        "categoryName": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "vegType": { "type": "string", "enum": ["VEG", "NON_VEG", "EGG", "GENERAL"] },
+        "sku": { "type": "string" },
+        "unit": { "type": "string" },
+        "stockQty": { "type": "integer" },
+        "variants": { "type": "array" },
+        "addOns": { "type": "array" },
+        "imageUrl": { "type": "string" },
+        "available": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "categoryName", "name", "description", "price", "vegType", "unit", "stockQty", "variants", "addOns", "available", "createdAt", "updatedAt"]
+    },
+    "RestaurantTable": {
+      "title": "RestaurantTable",
+      "description": "Table or service counter belonging to a business.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "label": { "type": "string" },
+        "seats": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "label", "seats", "active", "createdAt", "updatedAt"]
+    },
+    "QrCodeRecord": {
+      "title": "QrCodeRecord",
+      "description": "Secure public QR identifier mapped to a business and optional table.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "tableId": { "type": "string" },
+        "tableLabel": { "type": "string" },
+        "type": { "type": "string", "enum": ["TABLE", "SHOP"] },
+        "token": { "type": "string" },
+        "publicUrl": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "tableLabel", "type", "token", "publicUrl", "active", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order with idempotency key and live status workflow.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "placedByUid": { "type": "string" },
+        "orderNumber": { "type": "string" },
+        "clientOrderKey": { "type": "string" },
+        "tableId": { "type": "string" },
+        "tableLabel": { "type": "string" },
+        "customerName": { "type": "string" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["UPI", "GATEWAY", "CASH"] },
+        "paymentStatus": { "type": "string", "enum": ["UNPAID", "PENDING", "VERIFIED", "FAILED"] },
+        "status": { "type": "string", "enum": ["NEW", "ACCEPTED", "PREPARING", "READY", "COMPLETED", "CANCELLED"] },
+        "notes": { "type": "string" },
+        "cancelReason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "placedByUid", "orderNumber", "clientOrderKey", "tableLabel", "items", "subtotal", "taxAmount", "totalAmount", "paymentMethod", "paymentStatus", "status", "createdAt", "updatedAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Isolated tenant payment record.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "orderId": { "type": "string" },
+        "orderNumber": { "type": "string" },
+        "amount": { "type": "number" },
+        "method": { "type": "string", "enum": ["UPI", "GATEWAY", "CASH"] },
+        "status": { "type": "string", "enum": ["PENDING", "VERIFIED", "FAILED"] },
+        "transactionId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "orderId", "orderNumber", "amount", "method", "status", "transactionId", "createdAt", "updatedAt"]
+    },
+    "NotificationRecord": {
+      "title": "NotificationRecord",
+      "description": "Real-time order notification feed.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "orderId": { "type": "string" },
+        "recipientUid": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "orderStatus": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "orderId", "recipientUid", "title", "body", "orderStatus", "read", "createdAt"]
+    },
+    "BusinessSetting": {
+      "title": "BusinessSetting",
+      "description": "Per-business payment, tax, GST, UPI, and receipt settings.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "upiId": { "type": "string" },
+        "gatewayEnabled": { "type": "boolean" },
+        "cashEnabled": { "type": "boolean" },
+        "taxPercent": { "type": "number" },
+        "currency": { "type": "string" },
+        "gstNumber": { "type": "string" },
+        "acceptingOrders": { "type": "boolean" },
+        "receiptFooter": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "upiId", "gatewayEnabled", "cashEnabled", "taxPercent", "currency", "acceptingOrders", "updatedAt"]
+    },
+    "SupportRequest": {
+      "title": "SupportRequest",
+      "description": "Business owner support tickets triaged by Super Admin.",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "IN_PROGRESS", "RESOLVED"] },
+        "adminReply": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerId", "memberUids", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable platform and tenant security audit trail.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "action", "targetType", "targetId", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/platform_admins/{adminId}": { "schema": { "$ref": "#/entities/PlatformAdmin" }, "description": "Super admin registry." },
+    "/business_categories/{categoryId}": { "schema": { "$ref": "#/entities/BusinessCategory" }, "description": "Global business categories." },
+    "/subscription_plans/{planId}": { "schema": { "$ref": "#/entities/SubscriptionPlan" }, "description": "Configurable SaaS subscription plans." },
+    "/platform_settings/{settingId}": { "schema": { "$ref": "#/entities/PlatformSetting" }, "description": "Platform configuration document." },
+    "/businesses/{businessId}": { "schema": { "$ref": "#/entities/Business" }, "description": "Tenant business records with PII." },
+    "/businesses_public/{businessId}": { "schema": { "$ref": "#/entities/BusinessPublic" }, "description": "PII-free public storefront metadata." },
+    "/business_users/{memberId}": { "schema": { "$ref": "#/entities/BusinessUser" }, "description": "Business owner and staff RBAC assignments." },
+    "/subscriptions/{subscriptionId}": { "schema": { "$ref": "#/entities/Subscription" }, "description": "Tenant subscription records." },
+    "/product_categories/{categoryId}": { "schema": { "$ref": "#/entities/ProductCategory" }, "description": "Per-business product categories." },
+    "/products/{productId}": { "schema": { "$ref": "#/entities/Product" }, "description": "Universal products and menu items." },
+    "/tables/{tableId}": { "schema": { "$ref": "#/entities/RestaurantTable" }, "description": "Restaurant tables and service counters." },
+    "/qr_codes/{qrId}": { "schema": { "$ref": "#/entities/QrCodeRecord" }, "description": "Generated table and shop QR identifiers." },
+    "/orders/{orderId}": { "schema": { "$ref": "#/entities/Order" }, "description": "Live customer orders." },
+    "/payments/{paymentId}": { "schema": { "$ref": "#/entities/Payment" }, "description": "Tenant payment ledger." },
+    "/notifications/{notificationId}": { "schema": { "$ref": "#/entities/NotificationRecord" }, "description": "Order notifications." },
+    "/business_settings/{businessId}": { "schema": { "$ref": "#/entities/BusinessSetting" }, "description": "Per-business payment and tax settings." },
+    "/support_requests/{requestId}": { "schema": { "$ref": "#/entities/SupportRequest" }, "description": "Tenant support requests." },
+    "/audit_logs/{logId}": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Immutable audit logs." }
+  }
+}

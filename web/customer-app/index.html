@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>NextGen Smart QR — Digital Menu & Ordering</title>
+  <meta name="description" content="Scan, browse the live menu, and order directly from your mobile browser." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-badge" id="businessInitials" aria-hidden="true">QR</div>
+        <div class="brand-text">
+          <h1 id="businessName">NextGen Smart QR</h1>
+          <p id="businessMeta" class="muted">Loading storefront…</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="langToggle" aria-label="Switch language">EN</button>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">Dark</button>
+      </div>
+    </header>
+
+    <main id="mainContent">
+      <section class="hero-card" id="storeBanner">
+        <div class="pill-row">
+          <span class="pill accent" id="tableBadge">Menu</span>
+          <span class="pill subtle" id="openStatus">Checking status…</span>
+        </div>
+        <p id="businessDesc" class="hero-desc"></p>
+      </section>
+
+      <div id="stateBanner" class="banner hidden" role="status" aria-live="polite"></div>
+
+      <section class="controls-bar" aria-label="Search and filter menu">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search dishes or products…"
+          autocomplete="off"
+        />
+        <div id="categoryChips" class="chip-row" role="tablist" aria-label="Categories"></div>
+      </section>
+
+      <section id="menuList" class="menu-grid" aria-live="polite"></section>
+
+      <section id="orderSuccessCard" class="status-card hidden" aria-live="polite"></section>
+    </main>
+
+    <button type="button" id="floatingCartBtn" class="cart-fab hidden" aria-haspopup="dialog" aria-controls="cartDrawer">
+      <span id="cartFabCount" class="fab-badge">0</span>
+      <span id="cartFabLabel">View Cart</span>
+      <span id="cartFabTotal" class="mono">₹0</span>
+    </button>
+  </div>
+
+  <div id="cartBackdrop" class="backdrop hidden"></div>
+  <aside id="cartDrawer" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="drawer-header">
+      <h2 id="cartTitle">Your Order</h2>
+      <button type="button" id="closeCartBtn" class="icon-btn" aria-label="Close cart">✕</button>
+    </div>
+
+    <div id="cartItems" class="drawer-body"></div>
+
+    <div class="drawer-form">
+      <label class="field">
+        <span id="lblCustomerName">Your name (optional)</span>
+        <input type="text" id="customerName" maxlength="80" placeholder="e.g., Rohan" />
+      </label>
+      <label class="field">
+        <span id="lblCustomerPhone">Mobile number (optional)</span>
+        <input type="tel" id="customerPhone" maxlength="15" placeholder="10-digit mobile" />
+      </label>
+      <label class="field">
+        <span id="lblSpecialNotes">Special instructions</span>
+        <textarea id="specialInstructions" rows="2" maxlength="240" placeholder="Less spicy, no onions…"></textarea>
+      </label>
+      <div class="payment-options" role="radiogroup" aria-label="Payment method">
+        <label class="radio-card">
+          <input type="radio" name="paymentMethod" value="CASH" checked />
+          <span id="lblPayCounter">Pay at counter</span>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="paymentMethod" value="UPI" />
+          <span id="lblPayUpi">Pay via UPI</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="summary-box">
+      <div class="summary-row"><span id="lblSubtotal">Subtotal</span><span id="sumSubtotal" class="mono">₹0.00</span></div>
+      <div class="summary-row"><span id="lblTax">GST (5%)</span><span id="sumTax" class="mono">₹0.00</span></div>
+      <div class="summary-row total"><span id="lblTotal">Total</span><span id="sumTotal" class="mono">₹0.00</span></div>
+      <button type="button" id="placeOrderBtn" class="primary-btn">Place Order</button>
+      <p id="orderError" class="error-text hidden" role="alert"></p>
+    </div>
+  </aside>
+
+  <script src="firebase-config.example.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
